@@ -1,0 +1,17 @@
+<div id="mobile-companion-app">
+    <div style="padding: 20px; text-align: center; margin-top: 50px; background: #222; border-radius: 8px; margin: 20px;">
+        <h2 style="color: #e0e0e0;">Seleziona il tuo Personaggio</h2>
+        <p style="color: #aaa; margin-bottom: 20px;">Non ti è stato assegnato un personaggio principale. Scegline uno dalla lista dei personaggi che controlli:</p>
+        
+        {{#if userActors.length}}
+            <select id="mc-actor-select" style="width: 100%; padding: 15px; font-size: 1.2rem; background: #444; color: white; border: 1px solid #555; border-radius: 8px; appearance: none; margin-bottom: 20px;">
+                <option value="">-- Seleziona un Personaggio --</option>
+                {{#each userActors}}
+                    <option value="{{this.id}}">{{this.name}}</option>
+                {{/each}}
+            </select>
+        {{else}}
+            <p style="color: #ff5252; padding: 10px; border: 1px solid #ff5252; border-radius: 5px;">Non hai i permessi per vedere nessun personaggio in questa partita. Chiedi al Game Master di darti i permessi "Proprietario" su una scheda!</p>
+        {{/if}}
+    </div>
+</div>

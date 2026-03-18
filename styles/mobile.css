@@ -1,0 +1,153 @@
+/* Nascondi gli elementi pesanti e inutili di Foundry per l'app mobile */
+body.mobile-companion-active {
+    overflow: hidden !important;
+    background: #111 !important;
+    color: white;
+}
+
+body.mobile-companion-active #board,
+body.mobile-companion-active #interface,
+body.mobile-companion-active #ui-left,
+body.mobile-companion-active #ui-middle,
+body.mobile-companion-active #ui-right,
+body.mobile-companion-active #navigation,
+body.mobile-companion-active #controls {
+    display: none !important;
+}
+
+/* 
+ * Forza le finestre di sistema (la scheda nativa del personaggio)
+ * a occupare il 100% dello schermo per simulare un'app nativa.
+ */
+body.mobile-companion-active .app.window-app, 
+body.mobile-companion-active .application,
+body.mobile-companion-active .sheet.actor {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    z-index: 100 !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+}
+
+/* Nascondiamo l'header per ottimizzare lo spazio */
+body.mobile-companion-active .window-header {
+    border-radius: 0 !important;
+    border-top: none !important;
+}
+
+/* Container principale dell'app di Fallback (seleziona PG) */
+#mobile-companion-app {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    background-color: #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    font-family: "Signika", "Palatino Linotype", sans-serif;
+}
+
+/* ==============================================================
+   RESPONSIVITÀ PER LA SCHEDA DND 5E (V3+)
+   Trasforma il layout orizzontale in verticale
+============================================================== */
+
+body.mobile-companion-active .dnd5e2.sheet.actor {
+    overflow-y: auto !important;
+}
+
+/* Rimuovi dimensioni fisse o griglie orizzontali rigide */
+body.mobile-companion-active .dnd5e2.sheet.actor form {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    height: auto !important;
+}
+
+/* La colonna di Sinistra (Ritratto, Statistiche, Abilità) in cima */
+body.mobile-companion-active .dnd5e2.sheet.actor form > .left {
+    width: 100% !important;
+    flex: none !important;
+    border-right: none !important;
+    border-bottom: 2px solid var(--dnd5e-color-gold) !important;
+    padding-bottom: 10px !important;
+}
+
+/* La colonna di Destra (Tab e contenuto) sotto */
+body.mobile-companion-active .dnd5e2.sheet.actor form > .right {
+    width: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Le schede interne (Tabs) impilate orizzontalmente con scroll se necessario */
+body.mobile-companion-active .dnd5e2.sheet.actor .sheet-navigation.tabs {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 10px 5px !important;
+}
+
+body.mobile-companion-active .dnd5e2.sheet.actor .sheet-navigation.tabs .item {
+    flex: 1 1 auto !important;
+    text-align: center !important;
+    padding: 5px 10px !important;
+    border: 1px solid var(--dnd5e-color-border-dark) !important;
+    border-radius: 4px !important;
+}
+
+/* Il contenuto interno deve poter scorrere verticalmente all'interno dello schermo */
+body.mobile-companion-active .dnd5e2.sheet.actor .tab-body {
+    overflow-y: visible !important;
+}
+
+/* Compatibilità aggiuntiva per alcuni sottomenu a griglia orizzontale */
+body.mobile-companion-active .dnd5e2.sheet.actor .sheet-header,
+body.mobile-companion-active .dnd5e2.sheet.actor .stats,
+body.mobile-companion-active .dnd5e2.sheet.actor .lozenges,
+body.mobile-companion-active .dnd5e2.sheet.actor .meters {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+}
+
+/* OVERRIDE AGGRESSIVO PER VIEWPORT MOBILE (Schermi < 500px) */
+/* Rimuove qualsiasi blocco di larghezza minima dai figli della scheda */
+body.mobile-companion-active .dnd5e2.sheet.actor * {
+    min-width: 0 !important;
+}
+
+/* Permette alle statistiche, abilità e vita di rimpicciolirsi o andare a capo */
+body.mobile-companion-active .dnd5e2.sheet.actor .ability-scores {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 5px !important;
+    padding: 0 !important;
+}
+
+body.mobile-companion-active .dnd5e2.sheet.actor .ability-score {
+    width: auto !important;
+    margin: 0 !important;
+}
+
+/* Adatta la barra degli HP e dei dadi vita */
+body.mobile-companion-active .dnd5e2.sheet.actor .meter-group {
+    flex: 1 1 100% !important;
+    margin-bottom: 5px !important;
+}
+
+/* Fix per le liste dell'inventario e magie che debordano */
+body.mobile-companion-active .dnd5e2.sheet.actor .item-list .item {
+    flex-wrap: wrap !important;
+}
+
+body.mobile-companion-active .dnd5e2.sheet.actor .item-list .item-name {
+    flex: 1 1 100% !important;
+}
